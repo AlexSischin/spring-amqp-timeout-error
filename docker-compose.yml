@@ -1,0 +1,15 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.11.23-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+      RABBITMQ_CONFIG_FILE: /rabbitmq.conf
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - ./conf/rabbitmq/rabbitmq.conf:/rabbitmq.conf:ro
+      - ./conf/rabbitmq/definitions.json:/definitions.json:ro
+    command: [ "rabbitmq-server" ]

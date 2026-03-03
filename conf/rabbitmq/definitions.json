@@ -1,0 +1,60 @@
+{
+  "rabbit_version": "3.11.10",
+  "rabbitmq_version": "3.11.10",
+  "product_name": "RabbitMQ",
+  "product_version": "3.11.10",
+  "users": [
+    {
+      "name": "admin",
+      "password": "admin",
+      "tags": [
+        "administrator"
+      ]
+    }
+  ],
+  "vhosts": [
+    {
+      "name": "test.vhost"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "admin",
+      "vhost": "test.vhost",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "test.exchange",
+      "vhost": "test.vhost",
+      "type": "fanout",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false
+    }
+  ],
+  "queues": [
+    {
+      "name": "test.queue",
+      "vhost": "test.vhost",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum",
+        "x-overflow": "reject-publish"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "source": "test.exchange",
+      "vhost": "test.vhost",
+      "destination": "test.queue",
+      "destination_type": "queue",
+      "routing_key": "*"
+    }
+  ]
+}

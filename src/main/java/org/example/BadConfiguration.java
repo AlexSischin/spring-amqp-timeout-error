@@ -1,0 +1,32 @@
+package org.example;
+
+import org.springframework.amqp.rabbit.config.DirectRabbitListenerContainerFactory;
+import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;
+import org.springframework.amqp.rabbit.listener.DirectMessageListenerContainer;
+import org.springframework.amqp.rabbit.listener.RabbitListenerContainerFactory;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+class BadConfiguration {
+
+    @Bean
+    public RabbitListenerContainerFactory<DirectMessageListenerContainer> badRabbitListenerContainerFactory() {
+        var listenerContainerFactory = new DirectRabbitListenerContainerFactory();
+        listenerContainerFactory.setConsumersPerQueue(1);
+        listenerContainerFactory.setConnectionFactory(buildConnectionFactory());
+        return listenerContainerFactory;
+    }
+
+    private CachingConnectionFactory buildConnectionFactory() {
+        var connectionFactory = new CachingConnectionFactory("localhost");
+        connectionFactory.setPort(5672);
+        connectionFactory.setUsername("admin");
+        connectionFactory.setPassword("admin");
+        connectionFactory.setRequestedHeartBeat(5);
+        connectionFactory.setVirtualHost("test.vhost");
+        connectionFactory.setCacheMode(CachingConnectionFactory.CacheMode.CHANNEL);
+        return connectionFactory;
+    }
+
+}
