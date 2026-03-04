@@ -1,7 +1,8 @@
 # What is this?
 
-A minimal example to reproduce the problem with [Spring Rabbit](https://github.com/spring-projects/spring-amqp)
-when `DirectMessageListenerContainer` fails permanently on `TimeoutException`.
+A simple reproducible example of the problem with [Spring Rabbit](https://github.com/spring-projects/spring-amqp)
+when `DirectMessageListenerContainer` permanently discards a listener when `TimeoutException` occurs in
+`consume` method. See [GitHub issue](https://github.com/spring-projects/spring-amqp/issues/3366) for details.
 
 Tested on versions: 4.1.0-M2, 3.2.9, 3.2.8.
 
@@ -26,7 +27,8 @@ Pause RabbitMQ container:
 docker pause spring-amqp-timeout-error-rabbitmq-1
 ```
 
-Wait for the `DirectMessageListenerContainer` to die and stop connection retries with the following exception:
+Wait for the `DirectMessageListenerContainer` to fail the scheduled job and stop reconnection attempts
+with the following exception:
 
 ```text
 2026-03-04 00:40:16.348 ERROR [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-consumerMonitor-1] o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
