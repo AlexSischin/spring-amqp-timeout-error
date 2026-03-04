@@ -20,8 +20,8 @@ Start application:
 ./mvnw spring-boot:run
 ```
 
-Wait for application to initialize and start consumer.
-Pause RabbitMQ container:
+Wait for application to initialize and start a consumer, then
+pause the RabbitMQ container:
 
 ```shell
 docker pause spring-amqp-timeout-error-rabbitmq-1
